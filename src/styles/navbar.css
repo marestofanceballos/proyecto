@@ -1,16 +1,16 @@
-.navbar{
-    background-color:#d7ccb1 ;
+.custom-navbar{
+    background-color:#d7ccb1 !important; 
 }
 .lupa-icono{
    color: black;
 }
-.dropdown{
-    background-color:#d7ccb1 ;
-
+.btn-outline-dark{
+    color: black !important;
+    border-color: black !important;
+    background-color: transparent !important;
 }
+.custom-dropdown-item {
+    background-color: #d7ccb1 !important;
+  }
 
 
-
-img{
-    border-radius: 10px;
-}

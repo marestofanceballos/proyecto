@@ -1,0 +1,23 @@
+.banner-container {
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+
+}
+
+.banner-container img {
+  width: 100%; /* 🔽 Ocupa todo el ancho */
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+
+
+
+
+
+
+
+
+
