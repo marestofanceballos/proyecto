@@ -12,6 +12,11 @@ import '../styles/navbar.css';
 
 
 const NavBarApp = () => {
+//contenido javascript
+const token = localStorage.getItem("token") || null;
+
+
+//luego del return va contenido jsx (html + xml)
   return (
     <Navbar expand="lg" className="custom-navbar">
   <Container>
@@ -58,8 +63,11 @@ const NavBarApp = () => {
         </Button>
         </Nav.Link>
         <Nav className="ms-3">
+            {/* necesito que si token es null me muestre los botones --- usen operadores condicionales  */}
+            {/* pero si token es true: me oculte el boton registrarse y que el boton que dice iniciar sesion diga cerrar sesion */}
             <Nav.Link href="/login" className="btn btn-outline me-2">Iniciar Sesión</Nav.Link>
             <Nav.Link href="/registro" className="btn btn-outline me-2">Registrarse</Nav.Link>
+            {/* si yo estoy con mi usuario iniciado sesion, quiero ver un boton que diga mi perfil y me lleve a una page que me muestre mi perfil - EN LA PAGINA MI PERFL ME VA A MOSTRAR MI NOMBBRE, MI APELLIDO, MI FOTO DE PERIFL Y UN BOTON QUE DIGA CAMBIAR CONTRASEÑA*/}
           </Nav>
     </Navbar.Collapse>
   </Container>
