@@ -1,6 +1,7 @@
 import React from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import '../styles/register.css';
+import { userAdd } from '../api/usuariosApi';
 
 const Register = () => {
   const {
@@ -11,12 +12,23 @@ const Register = () => {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = (data) => {
-    console.log('Datos del formulario:', data);
-    reset();
-  };
-
   const password = watch('password');
+
+  const onSubmit = async (data) => {
+    try {
+      const response = await userAdd({
+        email: data.email,
+        password: data.password,
+        name: data.name,
+        surname: data.surname,
+      });
+      reset();
+      alert('Usuario registrado correctamente');
+    } catch (error) {
+      console.error('Error al crear usuario:', error);
+      alert('Error al registrar usuario');
+    }
+  };
 
   return (
     <div className="registro-container">
@@ -25,21 +37,21 @@ const Register = () => {
 
         <label>Nombre</label>
         <Controller
-          name="nombre"
+          name="name"
           control={control}
           rules={{ required: 'El nombre es obligatorio' }}
           render={({ field }) => <input {...field} />}
         />
-        {errors.nombre && <p className="error">{errors.nombre.message}</p>}
+        {errors.name && <p className="error">{errors.name.message}</p>}
 
         <label>Apellido</label>
         <Controller
-          name="apellido"
+          name="surname"
           control={control}
           rules={{ required: 'El apellido es obligatorio' }}
           render={({ field }) => <input {...field} />}
         />
-        {errors.apellido && <p className="error">{errors.apellido.message}</p>}
+        {errors.surname && <p className="error">{errors.surname.message}</p>}
 
         <label>Correo electrónico</label>
         <Controller

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import '../styles/login.css';
+import { login } from '../api/authApi'; // Ajusta la ruta si es necesario
 
 const FormularioLogin = () => {
   const {
@@ -10,9 +11,18 @@ const FormularioLogin = () => {
     formState: { errors }
   } = useForm();
 
-  const onSubmit = (data) => {
-    console.log('Datos de login:', data);
-    reset();
+  const onSubmit = async (data) => {
+    console.log('Datos del formulario:', data);
+    try {
+      const response = await login(data);
+      console.log(data)
+      // Maneja la respuesta, por ejemplo guardar el token o redirigir
+      console.log('Login exitoso:', response);
+      reset();
+    } catch (error) {
+      // Maneja el error, por ejemplo mostrar mensaje al usuario
+      console.error('Error en login:', error);
+    }
   };
 
   return (
